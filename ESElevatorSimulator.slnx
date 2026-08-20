@@ -1,1 +1,7 @@
-<Solution />
+<Solution>
+  <Project Path="ESElevatorSimulator.Api/ESElevatorSimulator.Api.csproj" />
+  <Project Path="ESElevatorSimulator.Application/ESElevatorSimulator.Application.csproj" />
+  <Project Path="ESElevatorSimulator.Console/ESElevatorSimulator.Console.csproj" />
+  <Project Path="ESElevatorSimulator.Domain/ESElevatorSimulator.Domain.csproj" />
+  <Project Path="ESElevatorSimulator.Infrastructure/ESElevatorSimulator.Infrastructure.csproj" />
+</Solution>
