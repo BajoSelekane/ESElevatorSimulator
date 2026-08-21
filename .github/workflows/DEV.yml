@@ -15,8 +15,9 @@ env:
   AZURE_WEBAPP_NAME: eselevatorsimulator.api
   AZURE_WEBAPP_PACKAGE_PATH: "./ESElevatorSimulator.Api"
   NODE_VERSION: "24.x"
-  SOLUTION_PATH: "./ESElevatorSimulator.sln"
+  SOLUTION_PATH: "ESElevatorSimulator.sln"
   API_PROJECT_PATH: "ESElevatorSimulator.Api"
+  PUBLISH_DIR: "./publish"
 jobs:
   restore-build-test:
     runs-on: ubuntu-latest
