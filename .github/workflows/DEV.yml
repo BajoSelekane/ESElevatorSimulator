@@ -1,0 +1,55 @@
+on:
+  push:
+    branches:
+    - feature/domain-model
+permissions:
+  id-token: write
+  contents: read
+env:
+  DOTNET_VERSION: 10.0.x
+  CONTAINER_APP_NAME: eselevatorsimulator.api-container-app
+  CONTAINER_APP_ENVIRONMENT_NAME: DEV
+  RESOURCE_GROUP: AdminResourceGroup
+  CONTAINER_REGISTRY_NAME: registry20260821014422
+  CONTAINER_REGISTRY_LOGIN_SERVER: registry20260821014422.azurecr.io
+jobs:
+  restore-build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Restore
+        run: dotnet restore ${{ env.SOLUTION_PATH }}
+      - name: Build
+        run: dotnet build ${{ env.SOLUTION_PATH }} --configuration Release --no-restore
+      - name: Test
+        run: dotnet test ${{ env.SOLUTION_PATH }} --configuration Release --no-build --no-restore --verbosity normal
+      - name: Publish 
+        run: dotnet publish ${{ env.API_PROJECT_PATH }} --configuration Release --no-build --no-restore  --output ${{ env.PUBLISH_DIR }} 
+      - name: Publish Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-publish
+          path: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.DEV_CLIENT_ID_263D }}
+          tenant-id: ${{ vars.DEV_TENANT_ID_263D }}
+          subscription-id: ${{ vars.DEV_SUBSCRIPTION_ID_263D }}
+      - name: Container App deploy
+        uses: azure/container-apps-deploy-action@v1
+        with:
+          appSourcePath: ${{ github.workspace }}
+          acrName: ${{ env.CONTAINER_REGISTRY_NAME }}
+          acrUsername: ${{ secrets.registry20260821014422_USERNAME_263D }}
+          acrPassword: ${{ secrets.registry20260821014422_PASSWORD_263D }}
+          imageToBuild: ${{ env.CONTAINER_REGISTRY_LOGIN_SERVER }}/${{ env.CONTAINER_APP_NAME }}:${{ github.sha }}
+          containerAppName: ${{ env.CONTAINER_APP_NAME }}
+          containerAppEnvironment: ${{ env.CONTAINER_APP_ENVIRONMENT_NAME }}
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
