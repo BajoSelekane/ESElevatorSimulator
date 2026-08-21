@@ -15,7 +15,7 @@ env:
   NODE_VERSION: "24.x"
   SOLUTION_PATH: "ESElevatorSimulator.sln"
   API_PROJECT_PATH: "ESElevatorSimulator.Api"
-  # PUBLISH_DIR: "./publish"
+  PUBLISH_DIR: "./publish"
 
 jobs:
   restore-build-test:
