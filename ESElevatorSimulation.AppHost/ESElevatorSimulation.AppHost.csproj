@@ -1,0 +1,16 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.2.4">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>4bf97ece-c4a9-461b-8613-29e1dc3c7f83</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ESElevatorSimulator.Api\ESElevatorSimulator.Api.csproj" />
+    <ProjectReference Include="..\ESElevatorSimulator.Console\ESElevatorSimulator.Console.csproj" />
+  </ItemGroup>
+
+</Project>

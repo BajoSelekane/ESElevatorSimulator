@@ -8,10 +8,18 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include=".github\workflows\restore-build-test.yml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ESElevatorSimulator.Application\ESElevatorSimulator.Application.csproj" />
+    <ProjectReference Include="..\ESElevatorSimulator.Domain\ESElevatorSimulator.Domain.csproj" />
+    <ProjectReference Include="..\ESElevatorSimulator.Infrastructure\ESElevatorSimulator.Infrastructure.csproj" />
+    <ProjectReference Include="..\ESElevatorSimulator.ServiceDefaults\ESElevatorSimulator.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

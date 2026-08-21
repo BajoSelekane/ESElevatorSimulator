@@ -1,7 +1,9 @@
 <Solution>
+  <Project Path="ESElevatorSimulation.AppHost/ESElevatorSimulation.AppHost.csproj" Id="fa0dab87-eb3f-4588-9f80-afc28d43333e" />
   <Project Path="ESElevatorSimulator.Api/ESElevatorSimulator.Api.csproj" />
   <Project Path="ESElevatorSimulator.Application/ESElevatorSimulator.Application.csproj" />
   <Project Path="ESElevatorSimulator.Console/ESElevatorSimulator.Console.csproj" />
   <Project Path="ESElevatorSimulator.Domain/ESElevatorSimulator.Domain.csproj" />
   <Project Path="ESElevatorSimulator.Infrastructure/ESElevatorSimulator.Infrastructure.csproj" />
+  <Project Path="ESElevatorSimulator.ServiceDefaults/ESElevatorSimulator.ServiceDefaults.csproj" Id="8383aeb0-693f-427a-9da7-9ed47325918e" />
 </Solution>

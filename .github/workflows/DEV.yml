@@ -1,7 +1,7 @@
 on:
   push:
     branches:
-    - feature/domain-model
+    - API-Observability
 permissions:
   id-token: write
   contents: read
@@ -51,9 +51,7 @@ jobs:
       - name: Azure login
         uses: azure/login@v2
         with:
-          client-id: ${{ vars.DEV_CLIENT_ID_263D }}
-          tenant-id: ${{ vars.DEV_TENANT_ID_263D }}
-          subscription-id: ${{ vars.DEV_SUBSCRIPTION_ID_263D }}
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
       - name: Container App deploy
         uses: azure/container-apps-deploy-action@v1
         with:
