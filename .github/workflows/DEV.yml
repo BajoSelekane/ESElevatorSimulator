@@ -38,9 +38,9 @@ jobs:
       - name: Restore
         run: dotnet restore ${{ env.API_PROJECT_PATH }}
       - name: Build
-        run: dotnet build ${{ env.SOLUTION_PATH }} --configuration Release --no-restore
+        run: dotnet build ${{ env.API_PROJECT_PATH }} --configuration Release --no-restore
       - name: Test
-        run: dotnet test ${{ env.SOLUTION_PATH }} --configuration Release --no-build --no-restore --verbosity normal
+        run: dotnet test ${{ env.API_PROJECT_PATH }} --configuration Release --no-build --no-restore --verbosity normal
       - name: Publish 
         run: dotnet publish ${{ env.API_PROJECT_PATH }} --configuration Release --output ${{ env.PUBLISH_DIR }}  --no-build --no-restore
       - name: Publish Artifact
