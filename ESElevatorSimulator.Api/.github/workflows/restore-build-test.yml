@@ -12,6 +12,7 @@ env:
   AZURE_WEBAPP_NAME: eselevatorsimulator.api
   AZURE_WEBAPP_PACKAGE_PATH: "./ESElevatorSimulator.Api/publish"
   DOTNET_VERSION: "10.0.x"
+  NODE_VERSION: "24.x"
   SOLUTION_PATH: "ESElevatorSimulator.sln"
   API_PROJECT_PATH: "ESElevatorSimulator.Api"
   PUBLISH_DIR: "./publish"
@@ -22,6 +23,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
