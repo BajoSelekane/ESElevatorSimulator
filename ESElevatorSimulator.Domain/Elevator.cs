@@ -1,7 +1,7 @@
 ﻿namespace ESElevatorSimulator.Domain;
 
 /// <summary>
-/// Encapsulates elevator state and the invariants that must always hold.
+/// Encapsulates elevator state 
 /// </summary>
 public abstract class Elevator
 {
