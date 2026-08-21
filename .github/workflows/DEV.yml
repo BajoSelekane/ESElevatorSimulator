@@ -1,0 +1,69 @@
+
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore ESElevatorSimulator.sln
+      - name: Build
+        run: dotnet build ESElevatorSimulator.sln --configuration Release --no-restore
+      - name: Test
+        run: dotnet test ESElevatorSimulator.sln --configuration Release --no-build --verbosity normal
+
+
+
+# on:
+#   push:
+#     branches:
+#     - Clean_Arch
+# permissions:
+#   id-token: write
+#   contents: read
+# env:
+#   DOTNET_CORE_VERSION: 7.0.x
+#   CONTAINER_APP_NAME: eselevatorsimulator.api-container-app
+#   CONTAINER_APP_ENVIRONMENT_NAME: DEV
+#   RESOURCE_GROUP: AdminResourceGroup
+#   CONTAINER_REGISTRY_NAME: registry20260821014422
+#   CONTAINER_REGISTRY_LOGIN_SERVER: registry20260821014422.azurecr.io
+# jobs:
+#   BuildAndDeployContainerApp:
+#     runs-on: ubuntu-latest
+#     steps:
+#     - name: Checkout source code
+#       uses: actions/checkout@v4
+#     - name: Setup .NET SDK
+#       uses: actions/setup-dotnet@v4
+#       with:
+#         dotnet-version: ${{ env.DOTNET_CORE_VERSION }}
+#     - name: Azure login
+#       uses: azure/login@v2
+#       with:
+#         client-id: ${{ vars.DEV_CLIENT_ID_58CA }}
+#         tenant-id: ${{ vars.DEV_TENANT_ID_58CA }}
+#         subscription-id: ${{ vars.DEV_SUBSCRIPTION_ID_58CA }}
+#     - name: Container App deploy
+#       uses: azure/container-apps-deploy-action@v1
+#       with:
+#         appSourcePath: ${{ github.workspace }}
+#         acrName: ${{ env.CONTAINER_REGISTRY_NAME }}
+#         acrUsername: ${{ secrets.registry20260821014422_USERNAME_8AC1 }}
+#         acrPassword: ${{ secrets.registry20260821014422_PASSWORD_8AC1 }}
+#         imageToBuild: ${{ env.CONTAINER_REGISTRY_LOGIN_SERVER }}/${{ env.CONTAINER_APP_NAME }}:${{ github.sha }}
+#         containerAppName: ${{ env.CONTAINER_APP_NAME }}
+#         containerAppEnvironment: ${{ env.CONTAINER_APP_ENVIRONMENT_NAME }}
+#         resourceGroup: ${{ env.RESOURCE_GROUP }}
