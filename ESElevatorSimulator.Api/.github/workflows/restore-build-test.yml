@@ -10,12 +10,12 @@ on:
       - main
 env:
   AZURE_WEBAPP_NAME: eselevatorsimulator.api
-  AZURE_WEBAPP_PACKAGE_PATH: "./ESElevatorSimulator.Api/publish"
+  AZURE_WEBAPP_PACKAGE_PATH: "./ESElevatorSimulator.Api"
   DOTNET_VERSION: "10.0.x"
   NODE_VERSION: "24.x"
   SOLUTION_PATH: "ESElevatorSimulator.sln"
   API_PROJECT_PATH: "ESElevatorSimulator.Api"
-  PUBLISH_DIR: "./publish"
+  # PUBLISH_DIR: "./publish"
 
 jobs:
   restore-build-test:
@@ -43,11 +43,11 @@ jobs:
       - name: Test
         run: dotnet test ${{ env.SOLUTION_PATH }} --configuration Release --no-build --no-restore --verbosity normal
 
-      - name: Publish 
-        run: dotnet publish ${{ env.API_PROJECT_PATH }} --configuration Release --no-build --no-restore  --output ${{ env.PUBLISH_DIR }} 
+      # - name: Publish 
+      #   run: dotnet publish ${{ env.API_PROJECT_PATH }} --configuration Release --no-build --no-restore  --output ${{ env.PUBLISH_DIR }} 
 
-      - name: Publish Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: api-publish
-          path: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
+      # - name: Publish Artifact
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: api-publish
+      #     path: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
